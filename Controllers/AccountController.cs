@@ -34,7 +34,7 @@ public class AccountController : Controller
         if (!ModelState.IsValid)
             return View(model);
 
-        // The form accepts either an email or a username.
+
         var identifier = model.Identifier.Trim();
         var user = identifier.Contains('@')
             ? await _userManager.FindByEmailAsync(identifier)
@@ -55,7 +55,7 @@ public class AccountController : Controller
             }
         }
 
-        // Same message for "no such user" and "wrong password" so accounts can't be probed.
+
         ModelState.AddModelError(string.Empty, "Wrong email/username or password.");
         return View(model);
     }
@@ -89,7 +89,7 @@ public class AccountController : Controller
         {
             foreach (var error in result.Errors)
             {
-                // Attach errors to the matching field so they show up under it.
+
                 var field = error.Code switch
                 {
                     "DuplicateEmail" or "InvalidEmail" => nameof(model.Email),
