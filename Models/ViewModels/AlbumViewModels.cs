@@ -40,6 +40,7 @@ public class AlbumDetailsViewModel : AlbumListItem
 
 public class AlbumReviewItem
 {
+    public string UserId { get; set; } = string.Empty;
     public string Author { get; set; } = string.Empty;
     public int Rating { get; set; }
     public string? Text { get; set; }

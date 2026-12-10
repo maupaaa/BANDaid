@@ -71,6 +71,7 @@ public class AlbumsController : Controller
                 .OrderByDescending(r => r.CreatedAt)
                 .Select(r => new AlbumReviewItem
                 {
+                    UserId = r.UserId,
                     Author = r.User?.DisplayName ?? r.User?.UserName ?? "unknown",
                     Rating = r.Rating,
                     Text = r.Text,
