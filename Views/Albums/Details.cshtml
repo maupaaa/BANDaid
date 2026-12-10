@@ -1,0 +1,71 @@
+@model AlbumDetailsViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.Title;
+    var inv = CultureInfo.InvariantCulture;
+}
+
+<div class="page page-narrow album-details-page">
+    <section class="album-hero block">
+        <p class="chart-artist">@Model.ArtistName</p>
+        <h1>@Model.Title</h1>
+        <p class="muted">Released @Model.ReleaseDate.ToString("d MMM yyyy", inv)</p>
+        <div class="album-rating-summary">
+            @if (Model.AverageRating.HasValue)
+            {
+                <strong>@Model.AverageRating.Value.ToString("0.0", inv)<small>/10</small></strong>
+            }
+            else
+            {
+                <strong>—<small>/10</small></strong>
+            }
+            <span>@Model.ReviewCount @(Model.ReviewCount == 1 ? "review" : "reviews")</span>
+        </div>
+
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <p class="success-message">@successMessage</p>
+        }
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            if (Model.HasReviewed)
+            {
+                <p class="muted">You have already reviewed this album.</p>
+            }
+            else
+            {
+                <a class="btn btn-primary" asp-controller="Reviews" asp-action="Create" asp-route-albumId="@Model.AlbumId">Write a review</a>
+            }
+        }
+    </section>
+
+    <section class="block">
+        <h2 class="block-title">Reviews</h2>
+        @if (Model.Reviews.Count == 0)
+        {
+            <p class="empty">No reviews yet. Be the first to review this album.</p>
+        }
+        else
+        {
+            <div class="review-grid">
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="review-card">
+                        <header>
+                            <h3>@review.Author</h3>
+                            <span class="badge">@review.Rating<small>/10</small></span>
+                        </header>
+                        @if (!string.IsNullOrWhiteSpace(review.Text))
+                        {
+                            <p class="review-text">@review.Text</p>
+                        }
+                        <footer>
+                            <time datetime="@review.CreatedAt.ToString("yyyy-MM-dd", inv)">@review.CreatedAt.ToString("d MMM yyyy", inv)</time>
+                        </footer>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>

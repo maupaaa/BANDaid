@@ -1,0 +1,61 @@
+@model ReviewCreateViewModel
+@{
+    ViewData["Title"] = "Write a review";
+}
+
+<div class="page page-narrow review-page">
+    <section class="review-form">
+        <h1>Write a review</h1>
+        <p class="muted">Choose an album from the catalog and share what you think.</p>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+            @if (Model.Albums.Count == 0)
+            {
+                <p class="empty">There are no albums to review yet.</p>
+                <a class="btn btn-primary" asp-controller="Albums" asp-action="Create">Submit an album</a>
+            }
+            else
+            {
+                <div class="field">
+                    <label asp-for="AlbumId">Album</label>
+                    <label class="search-label" for="album-search">Search albums</label>
+                    <input id="album-search" type="search" placeholder="Type an album or artist name" autocomplete="off" />
+                    <select asp-for="AlbumId" asp-items="Model.Albums">
+                        <option value="0">Choose an album</option>
+                    </select>
+                    <p id="album-search-empty" class="field-hint" hidden>No matching albums.</p>
+                    <span asp-validation-for="AlbumId" class="field-error"></span>
+                </div>
+
+                <fieldset class="field rating-field">
+                    <legend>Rating (0–10)</legend>
+                    <div class="rating-picker">
+                        @for (var rating = 0; rating <= 10; rating++)
+                        {
+                            <label class="rating-choice" for="rating-@rating">
+                                <input asp-for="Rating" type="radio" value="@rating" id="rating-@rating" />
+                                <span>@rating</span>
+                            </label>
+                        }
+                    </div>
+                    <p class="rating-hint">0 = not for me · 10 = masterpiece</p>
+                    <span asp-validation-for="Rating" class="field-error"></span>
+                </fieldset>
+
+                <div class="field">
+                    <label asp-for="Text">Review</label>
+                    <textarea asp-for="Text" rows="6" maxlength="2000"></textarea>
+                    <span asp-validation-for="Text" class="field-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit review</button>
+            }
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

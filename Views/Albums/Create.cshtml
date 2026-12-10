@@ -1,0 +1,39 @@
+@model AlbumCreateViewModel
+@{
+    ViewData["Title"] = "Submit an album";
+}
+
+<div class="page page-narrow review-page">
+    <section class="review-form">
+        <h1>Submit an album</h1>
+        <p class="muted">Add an album to BANDaid so listeners can review it.</p>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+            <div class="field">
+                <label asp-for="ArtistName">Artist</label>
+                <input asp-for="ArtistName" autocomplete="off" />
+                <span asp-validation-for="ArtistName" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Title">Album</label>
+                <input asp-for="Title" autocomplete="off" />
+                <span asp-validation-for="Title" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="ReleaseDate">Release date</label>
+                <input asp-for="ReleaseDate" type="date" />
+                <span asp-validation-for="ReleaseDate" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit album</button>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

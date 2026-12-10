@@ -218,7 +218,7 @@ a { color: inherit; }
     color: #444;
 }
 
-.field input {
+.field input:not([type="radio"]) {
     width: 100%;
     padding: .6rem .8rem;
     border: 2px solid transparent;
@@ -229,7 +229,7 @@ a { color: inherit; }
     outline: none;
     transition: border-color .12s ease;
 }
-.field input:focus { border-color: var(--purple); }
+.field input:focus:not([type="radio"]) { border-color: var(--purple); }
 .field input.input-validation-error { border-color: var(--danger); }
 
 .field-error,
@@ -253,6 +253,110 @@ a { color: inherit; }
 
 .page { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
 .page-narrow { max-width: 640px; padding-top: 8rem; }
+
+.review-form {
+    padding: 2rem;
+    background: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+.review-form h1 { margin-top: 0; font-size: 1.8rem; }
+.review-form .field label { color: var(--text); }
+.review-form .field input:not([type="radio"]),
+.review-form .field select,
+.review-form .field textarea {
+    width: 100%;
+    padding: .6rem .8rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+    font: 400 1rem var(--font);
+}
+.review-form .field textarea { resize: vertical; }
+.review-form .field input:focus:not([type="radio"]),
+.review-form .field select:focus,
+.review-form .field textarea:focus { border-color: var(--purple); outline: none; }
+.rating-field { min-width: 0; border: 0; padding: 0; }
+.rating-field legend { margin-bottom: .3rem; font-size: 1.05rem; }
+.rating-picker { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: .45rem; }
+.rating-choice { position: relative; margin: 0; cursor: pointer; }
+.rating-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.rating-choice span {
+    display: grid;
+    place-items: center;
+    min-height: 2.7rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--muted);
+    font-weight: 600;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease, color .12s ease;
+}
+.rating-choice:hover span { transform: translateY(-2px); border-color: var(--purple-bright); color: var(--text); }
+.rating-choice input:checked + span { background: var(--purple); border-color: var(--purple-bright); color: #fff; box-shadow: 0 0 14px rgba(176, 88, 214, .3); }
+.rating-choice input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.rating-hint { margin: .5rem 0 0; color: var(--muted); font-size: .8rem; }
+
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+.section-heading .block-title { margin: 0; }
+.album-search-form { max-width: 560px; margin: 0 0 1.5rem; }
+.album-search-form > label,
+.review-form .search-label { display: block; margin-bottom: .35rem; color: var(--muted); font-size: .9rem; }
+.search-control { display: flex; gap: .6rem; }
+.search-control input,
+.review-form .field input[type="search"] {
+    min-width: 0;
+    flex: 1;
+    padding: .65rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--ink-soft);
+    color: var(--text);
+    font: 400 1rem var(--font);
+}
+.search-control input:focus,
+.review-form .field input[type="search"]:focus { border-color: var(--purple-bright); outline: none; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.album-card {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--ink-soft);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease;
+}
+.album-card:hover { border-color: var(--purple-bright); transform: translateY(-2px); }
+.album-card-title { font-size: 1.1rem; font-weight: 600; }
+.album-card-meta { display: flex; justify-content: space-between; gap: .6rem; margin-top: .5rem; color: var(--muted); font-size: .85rem; }
+.album-card-meta strong { color: var(--purple-bright); }
+.album-details-page { padding-top: 8rem; }
+.album-hero {
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--ink-soft);
+}
+.album-hero h1 { margin: .15rem 0; font-size: clamp(2rem, 5vw, 3rem); }
+.album-hero .chart-artist { font-size: 1rem; }
+.album-rating-summary { display: flex; align-items: baseline; gap: .7rem; margin: 1.2rem 0; }
+.album-rating-summary strong { color: var(--purple-bright); font-size: 2rem; }
+.album-rating-summary small { color: var(--muted); font-size: 1rem; font-weight: 400; }
+.album-rating-summary span { color: var(--muted); }
+.success-message { color: #8fe0a2; }
+.chart-title { color: inherit; text-decoration: none; }
+.chart-title:hover { color: var(--purple-bright); }
+.review-card h3 a { color: inherit; text-decoration: none; }
+.review-card h3 a:hover { color: var(--purple-bright); }
+
+@media (max-width: 520px) {
+    .rating-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .section-heading { align-items: flex-start; flex-direction: column; }
+}
 
 .block { margin-bottom: 3.5rem; scroll-margin-top: 1.5rem; }
 .block-title { margin: 0 0 1.2rem; font-size: 1.7rem; font-weight: 600; }

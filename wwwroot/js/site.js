@@ -2,6 +2,28 @@
 // Every link with data-open-dialog="<id>" opens that <dialog>. Without JS the link
 // simply goes to the standalone page (/Account/Login or /Account/Register).
 (function () {
+    var albumSearch = document.getElementById("album-search");
+    var albumSelect = document.getElementById("AlbumId");
+    var noAlbumMatches = document.getElementById("album-search-empty");
+
+    if (albumSearch && albumSelect) {
+        albumSearch.addEventListener("input", function () {
+            var query = albumSearch.value.trim().toLocaleLowerCase();
+            var matches = 0;
+
+            Array.from(albumSelect.options).forEach(function (option, index) {
+                if (index === 0) return;
+                option.hidden = !option.text.toLocaleLowerCase().includes(query);
+                if (!option.hidden) matches++;
+            });
+
+            if (albumSelect.selectedOptions.length && albumSelect.selectedOptions[0].hidden) {
+                albumSelect.selectedIndex = 0;
+            }
+            if (noAlbumMatches) noAlbumMatches.hidden = matches > 0;
+        });
+    }
+
     function openDialog(id) {
         var dialog = document.getElementById(id);
         if (!dialog || typeof dialog.showModal !== "function") return false;

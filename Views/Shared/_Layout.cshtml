@@ -22,6 +22,7 @@
             @if (isSignedIn)
             {
                 <span class="nav-user">@User.Identity!.Name</span>
+                <a asp-controller="Reviews" asp-action="Create">Write a review</a>
             }
             else
             {
@@ -29,9 +30,11 @@
                 <a asp-controller="Account" asp-action="Register" data-open-dialog="register-dialog">Register</a>
             }
             <a asp-controller="Home" asp-action="Index" asp-fragment="top-charts">Top charts</a>
+            <a asp-controller="Albums" asp-action="Index">Albums</a>
             <a asp-controller="Home" asp-action="Index" asp-fragment="reviews">Reviews</a>
             @if (isSignedIn)
             {
+                <a asp-controller="Albums" asp-action="Create">Submit album</a>
                 <form asp-controller="Account" asp-action="Logout" method="post" class="nav-form">
                     <button type="submit">Sign out</button>
                 </form>
