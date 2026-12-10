@@ -77,7 +77,7 @@
                         }
 
                         <footer>
-                            <span>@review.Author</span>
+                            <a asp-controller="Profile" asp-action="Index" asp-route-id="@review.UserId">@review.Author</a>
                             <time datetime="@review.CreatedAt.ToString("yyyy-MM-dd", inv)">@review.CreatedAt.ToString("d MMM yyyy", inv)</time>
                         </footer>
                     </article>

@@ -21,7 +21,7 @@
         <nav class="main-nav" aria-label="Main">
             @if (isSignedIn)
             {
-                <span class="nav-user">@User.Identity!.Name</span>
+                <a asp-controller="Profile" asp-action="Mine">@User.Identity!.Name</a>
                 <a asp-controller="Reviews" asp-action="Create">Write a review</a>
             }
             else

@@ -41,6 +41,7 @@ public class HomeController : Controller
                 AlbumId = r.AlbumId,
                 AlbumTitle = r.Album!.Title,
                 ArtistName = r.Album.Artist!.Name,
+                UserId = r.UserId,
                 Author = r.User!.DisplayName ?? r.User.UserName ?? "unknown",
                 Rating = r.Rating,
                 Text = r.Text,

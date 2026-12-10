@@ -425,6 +425,37 @@ a { color: inherit; }
     overflow: hidden;
 }
 .review-card footer { display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; }
+.review-card footer a { color: inherit; text-decoration: none; }
+.review-card footer a:hover { color: var(--purple-bright); }
+
+.profile-page { padding-top: 8rem; }
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--ink-soft);
+}
+.profile-avatar {
+    flex: none;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--purple);
+}
+.profile-avatar-placeholder { display: grid; place-items: center; font-size: 3rem; font-weight: 700; }
+.profile-info h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); }
+.profile-bio { max-width: 650px; margin: .6rem 0 1rem; color: #d7d3df; white-space: pre-wrap; }
+.profile-edit-form h1 { margin-top: 0; font-size: 1.8rem; }
+.profile-edit-form .field label { color: var(--text); }
+.profile-edit-form .field textarea { width: 100%; padding: .6rem .8rem; border: 2px solid transparent; border-radius: 8px; background: #fff; color: #222; font: 400 1rem var(--font); resize: vertical; }
+.profile-edit-form .field textarea:focus { border-color: var(--purple); outline: none; }
+.profile-edit-form .field input[type="file"] { height: auto; padding: .5rem; }
+.profile-edit-avatar { display: block; margin: 0 auto 1.5rem; }
+.profile-cancel { margin-left: 1rem; color: var(--muted); }
 
 
 .site-footer {

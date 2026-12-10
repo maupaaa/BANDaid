@@ -1,0 +1,67 @@
+@model ProfileViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.DisplayName;
+    var inv = CultureInfo.InvariantCulture;
+}
+
+<div class="page profile-page">
+    <section class="profile-header block">
+        @if (Model.ProfileImagePath is not null)
+        {
+            <img class="profile-avatar" src="@Model.ProfileImagePath" alt="Profile image for @Model.DisplayName" />
+        }
+        else
+        {
+            <div class="profile-avatar profile-avatar-placeholder" aria-hidden="true">@Model.DisplayName[..1].ToUpperInvariant()</div>
+        }
+        <div class="profile-info">
+            <h1>@Model.DisplayName</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.Bio))
+            {
+                <p class="profile-bio">@Model.Bio</p>
+            }
+            @if (Model.IsOwnProfile)
+            {
+                <a class="btn btn-primary" asp-action="Edit">Edit profile</a>
+            }
+        </div>
+    </section>
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <p class="success-message">@successMessage</p>
+    }
+
+    <section class="block">
+        <h2 class="block-title">Reviews (@Model.Reviews.Count)</h2>
+        @if (Model.Reviews.Count == 0)
+        {
+            <p class="empty">This user has not written any reviews yet.</p>
+        }
+        else
+        {
+            <div class="review-grid">
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="review-card">
+                        <header>
+                            <div>
+                                <h3><a asp-controller="Albums" asp-action="Details" asp-route-id="@review.AlbumId">@review.AlbumTitle</a></h3>
+                                <span class="chart-artist">@review.ArtistName</span>
+                            </div>
+                            <span class="badge">@review.Rating<small>/10</small></span>
+                        </header>
+                        @if (!string.IsNullOrWhiteSpace(review.Text))
+                        {
+                            <p class="review-text">@review.Text</p>
+                        }
+                        <footer>
+                            <time datetime="@review.CreatedAt.ToString("yyyy-MM-dd", inv)">@review.CreatedAt.ToString("d MMM yyyy", inv)</time>
+                        </footer>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>

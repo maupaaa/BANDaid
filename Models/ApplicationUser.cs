@@ -12,5 +12,8 @@ public class ApplicationUser : IdentityUser
     [MaxLength(500)]
     public string? Bio { get; set; }
 
+    [MaxLength(300)]
+    public string? ProfileImagePath { get; set; }
+
     public ICollection<Review> Reviews { get; set; } = new List<Review>();
 }
