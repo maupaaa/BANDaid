@@ -1,0 +1,54 @@
+@model AlbumIndexViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Albums";
+    var inv = CultureInfo.InvariantCulture;
+}
+
+<div class="page page-narrow">
+    <section class="block">
+        <div class="section-heading">
+            <h1 class="block-title">Albums</h1>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-primary" asp-action="Create">Submit an album</a>
+            }
+        </div>
+
+        <form asp-action="Index" method="get" class="album-search-form">
+            <label for="album-search">Search albums or artists</label>
+            <div class="search-control">
+                <input id="album-search" type="search" name="search" value="@Model.SearchTerm" placeholder="Album or artist name" />
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+
+        @if (Model.Albums.Count == 0)
+        {
+            <p class="empty">@(Model.SearchTerm.Length == 0 ? "No albums have been added yet." : "No albums match your search.")</p>
+        }
+        else
+        {
+            <div class="album-grid">
+                @foreach (var album in Model.Albums)
+                {
+                    <a class="album-card" asp-action="Details" asp-route-id="@album.AlbumId">
+                        <span class="album-card-title">@album.Title</span>
+                        <span class="chart-artist">@album.ArtistName</span>
+                        <span class="album-card-meta">
+                            @if (album.AverageRating.HasValue)
+                            {
+                                <strong>@album.AverageRating.Value.ToString("0.0", inv)/10</strong>
+                            }
+                            else
+                            {
+                                <span>Not yet rated</span>
+                            }
+                            <span>@album.ReviewCount @(album.ReviewCount == 1 ? "review" : "reviews")</span>
+                        </span>
+                    </a>
+                }
+            </div>
+        }
+    </section>
+</div>

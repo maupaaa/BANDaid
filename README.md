@@ -33,6 +33,7 @@ nie trzeba ręcznie wykonywać `dotnet ef database update`.
 - Rejestracja (email, nazwa użytkownika, hasło) i automatyczne logowanie po założeniu konta
 - Logowanie przy użyciu emaila lub nazwy użytkownika, opcja „Remember me”
 - Wylogowanie
+- Dodawanie ocen i recenzji albumów przez zalogowanych użytkowników (nowy album i artysta są tworzeni, jeśli jeszcze nie istnieją)
 - Walidacja formularzy po stronie przeglądarki i serwera
 - Okna logowania i rejestracji jako modale (z wersją na osobnej stronie, gdy JavaScript jest wyłączony lub dane są błędne)
 
@@ -50,6 +51,8 @@ nie trzeba ręcznie wykonywać `dotnet ef database update`.
 |---|---|
 | `Controllers/AccountController.cs` | rejestracja, logowanie, wylogowanie |
 | `Controllers/HomeController.cs` | dane strony głównej (ranking, recenzje) |
+| `Controllers/AlbumsController.cs` | katalog, szczegóły i dodawanie albumów |
+| `Controllers/ReviewsController.cs` | dodawanie recenzji |
 | `Data/ApplicationDbContext.cs` | kontekst bazy danych |
 | `Models/` | modele bazy: `Artist`, `Album`, `Review`, `ApplicationUser` |
 | `Models/ViewModels/` | modele formularzy i strony głównej |
@@ -63,6 +66,6 @@ nie trzeba ręcznie wykonywać `dotnet ef database update`.
 ## Do zrobienia
 
 - Osobne strony rankingu i recenzji
-- Dodawanie albumów i recenzji (skala 0–10 i opis)
+- Zarządzanie katalogiem albumów i artystów
 - Profil użytkownika, ulubione pozycje, znajomi
 - Opcjonalnie: integracja ze Spotify API, polubienia i komentarze

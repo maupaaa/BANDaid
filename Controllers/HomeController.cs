@@ -38,6 +38,7 @@ public class HomeController : Controller
             .Take(4)
             .Select(r => new LatestReviewItem
             {
+                AlbumId = r.AlbumId,
                 AlbumTitle = r.Album!.Title,
                 ArtistName = r.Album.Artist!.Name,
                 Author = r.User!.DisplayName ?? r.User.UserName ?? "unknown",
